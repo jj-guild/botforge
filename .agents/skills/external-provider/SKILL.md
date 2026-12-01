@@ -22,3 +22,10 @@ description: Integrate any external API/provider into a bot platform — config 
 ## Logs before hypotheses
 
 - Log access (`/logs`-style, per environment) answers in one grep what an afternoon of hypotheses cannot. Read the logs first, always.
+
+## Reply-shape changes ride typed seams, every layer in one commit
+
+- A reply's shape (a tuple's arity, a field added to a proto message) is a **multi-layer contract**: the provider handler, the provider client, every proxy that unpacks it. Changing one layer alone ships a `ValueError: not enough values to unpack` straight to production (merlin 2026-12-01: SyncStats grew a 4th field, the client still returned 3).
+- **The seam must be typed, never `Any`**: when a proxy unpacks what a client returns, the parameter's annotation is the ONLY thing that lets mypy compare the two shapes. An `Any` seam is blind — mypy, ruff and every unit mock pass while the server crashes on the first real call.
+- **Unit mocks inherit the lie**: a fake accepts anything — mocks copy the shape of the side they replace, so a half-updated chain passes its own tests. Real-wire integration tests (above) and arity guards are the safety net; a cross-layer reply shape gets an architecture test that pins the arity at every hop (`test_reply_shape_seams.py` in botforge-services).
+- Checklist when a reply shape changes: provider handler → provider client → consuming proxies → proto + `make contracts` → the arch test. All five in **one commit**.
