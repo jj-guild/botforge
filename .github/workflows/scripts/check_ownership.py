@@ -157,8 +157,8 @@ def main() -> int:
                 f"rostered owner is proscribed"
             )
 
-    co_kingdoms = codeowners_delegations(REPO / ".github" / "CODEOWNERS")
-    for path, owner in co_kingdoms.items():
+    co_kingdom = codeowners_delegations(REPO / ".github" / "CODEOWNERS")
+    for path, owner in co_kingdom.items():
         if owner not in owns:
             violations.append(
                 f"CODEOWNERS delegates '{path}' to @{owner} who has no roster entry"
@@ -170,7 +170,7 @@ def main() -> int:
                     f"CODEOWNERS delegates '{path}' to @{owner} but their roster "
                     f"'owns' does not claim that mod"
                 )
-    for path, owner in co_kingdoms.items():
+    for path, owner in co_kingdom.items():
         if path not in {".github", "scripts"} and "@" + owner in owns:
             pass  # covered by the matching check above
 

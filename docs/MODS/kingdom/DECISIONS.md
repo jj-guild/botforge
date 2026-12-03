@@ -657,7 +657,7 @@ riage, effet retiré au
 ## D70 — Architecture Discord « salons-first » (amende — réconciliée avec l'issue #138)
 
 Le serveur est organisé en **11 catégories**. Sources : issue #138
-(design validé), config `kingdoms.yaml` (code), arbitrages Drasah
+(design validé), config `kingdom.yaml` (code), arbitrages Drasah
 (D67–D74). En cas de divergence, cette décision prime.
 
 1. **Profils** — un salon profil par royaume (`profil-aquitaine`, …) ;
@@ -814,7 +814,7 @@ Seigneurs global devient le leaderboard Scriptorium). Les images
   - commutateur **recrutement par royaume** + commutateur
     **global des candidatures** (tous deux indépendants du
     lancement, affichés sur le dashboard) ;
-  - quotas (`kingdoms_count` / `lords_per_kingdom`, politique
+  - quotas (`kingdom_count` / `lords_per_kingdom`, politique
     **free**) : modifiables librement en cours de saison ;
     surcapacité = **gel**, jamais d'éjection automatique ; un
     seigneur n'appartient qu'à **un seul royaume** ; **1 Roi
@@ -827,7 +827,7 @@ Seigneurs global devient le leaderboard Scriptorium). Les images
   - dissoudre : territoires → Gaïa, joueurs → file (aucun
     attribut conservé), salon du royaume supprimé ;
   - création manuelle d'un royaume en cours de saison (distinct
-    de `kingdoms_preset`, qui reste le mode pré-lancement) ;
+    de `kingdom_preset`, qui reste le mode pré-lancement) ;
   - renommage admin d'un royaume (avec motif, distinct du flux
     joueur D21) ;
   - vue Gaïa / orphelins (territoires sans propriétaire).

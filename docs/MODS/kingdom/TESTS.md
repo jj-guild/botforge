@@ -1,6 +1,6 @@
 # Kingdoms mod — test scenarios
 
-The scenarios that validate/secure the kingdoms implementation. Each has
+The scenarios that validate/secure the kingdom implementation. Each has
 one test in `modules/mods/kingdom/tests/test_scenarios.py`
 (botforge-services), run by CI; the botforge docs check fails if a
 scenario here has no test.

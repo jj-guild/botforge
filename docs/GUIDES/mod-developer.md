@@ -63,7 +63,7 @@ the mod system, lifecycle and composition rules.
 ## Worked example
 
 The ladder mod is the reference implementation:
-[docs/MODS/kingdoms](../MODS/kingdoms/README.md) (seasons, territory meta-game,
+[docs/MODS/kingdom](../MODS/kingdom/README.md) (seasons, territory meta-game,
 Discord-first admin surface).
 
 ## How your mod plugs into the stack

@@ -21,9 +21,9 @@ Toutes les valeurs par défaut ci-dessous sont celles de la Saison II.
 
 | Key | Type | Default | Description |
 | --- | ---- | ------- | ----------- |
-| `kingdoms_count` | int | 2 | Nombre de royaumes joueurs |
+| `kingdom_count` | int | 2 | Nombre de royaumes joueurs |
 | `lords_per_kingdom` | int | 4 | Nombre de seigneurs par royaume |
-| `kingdoms_preset` | bool | false | Royaumes imposés par l'admin (noms définis) |
+| `kingdom_preset` | bool | false | Royaumes imposés par l'admin (noms définis) |
 
 ### Territoires
 
@@ -137,8 +137,8 @@ global devient le leaderboard Scriptorium). Le Marché migre de
 Scriptorium vers la catégorie Kingdoms (D70 — ajustement à
 prévoir dans le code, PR #215).
 
-Roles declared by the mod : `kingdoms_king`, `kingdoms_lord`,
-`kingdoms_admin` (Gaïa n'est pas un rôle — c'est une entité IA).
+Roles declared by the mod : `kingdom_king`, `kingdom_lord`,
+`kingdom_admin` (Gaïa n'est pas un rôle — c'est une entité IA).
 
 ## Persistence boundary
 

@@ -12,7 +12,7 @@ same way and executes the steps for you.
 
 | Kind | What it is | Examples | Weight |
 |---|---|---|---|
-| **mod** | a content world that requires its **own dedicated server** | kingdoms, pong | heavy: server provisioning, channel tree, roles |
+| **mod** | a content world that requires its **own dedicated server** | kingdom, pong | heavy: server provisioning, channel tree, roles |
 | **plugin** | an activatable feature on any server | clans, team maker, ladder, tournament | light: no dedicated server, no tree (planned — see below) |
 | **game** | a game and its data providers (a scope, not a server) | aoe2 | a channel scope + the provider data |
 | **JeanJack** | the bare platform | — | zero mods, any subset of plugins |
@@ -25,14 +25,18 @@ platform plus its games) is a perfectly normal run.
 
 A mod's declaration (`modules/mods/<mod>/conf/mod.yaml`, the
 `required_games:` key) **is** the dependency chain: installing
-`kingdoms` installs `aoe2` along, and uninstalling `aoe2` is refused
-while `kingdoms` is active. The console reads the conf and propagates
+`kingdom` installs `aoe2` along, and uninstalling `aoe2` is refused
+while `kingdom` is active. The console reads the conf and propagates
 for you:
 
 ```text
-/console <env> install <guild_id|all> --mods kingdoms
+/console <env> install <guild_id> --mods kingdom
 # ✓ enough — aoe2 rides the required_games chain; do NOT pass --games aoe2
 ```
+
+**Install targets the ASKED guild, never `all`**: a mod install is a
+per-server decision — pass the guild id, not the allowlist-wide `all`
+(that form is for env-wide repair runs only).
 
 Pass `--games` only for a game **no installed mod requires**.
 
@@ -121,6 +125,6 @@ matrix (`console-ops` capability) and the env's guild allowlist.
 
 | You (the human) | Your session |
 |---|---|
-| Ask ("installe kingdoms sur mon serveur de test") | Posts the `/deploy` and `/console` comments, waits for each verdict, reads the tracking tables back to you |
+| Ask ("installe kingdom sur mon serveur de test") | Posts the `/deploy` and `/console` comments, waits for each verdict, reads the tracking tables back to you |
 | Review/approve the PR (CODEOWNERS) | Drives CI green, verifies the deployment healthchecks |
 | Validate the behavior on Discord | Replays the idempotent chain, collects the proof for the PR |

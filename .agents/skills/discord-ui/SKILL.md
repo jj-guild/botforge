@@ -261,7 +261,7 @@ admin panel, settings channel or guild-level pickers (locale, timezone):
 ## The pseudo-embed card contract (shared entity cards, #321)
 
 Every catalog card — maps, map pools, civs/factions, and every mod
-resource card to come (kingdoms territories, ladder objects) — follows
+resource card to come (kingdom territories, ladder objects) — follows
 ONE shared template: `botforge.discord.ui.entity_cards`
 (`EntityCardSpec` + `build_entity_card`, with the `map_card` /
 `pool_card` / `civ_card` wrappers). The layout, the pseudo-embed
@@ -303,7 +303,7 @@ template owns the layout, the text budget, the two ids and the
 chrome labels; the caller owns the data and the buttons::
 
     view = (
-        EntityCardBuilder("kingdoms:territory:t1", "Anjou", locale=locale)
+        EntityCardBuilder("kingdom:territory:t1", "Anjou", locale=locale)
         .subtitle("Comté · féodal")
         .props("Ressource : blé")
         .description(summary)

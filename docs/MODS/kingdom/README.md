@@ -59,7 +59,7 @@ The mod is **game-bound** (AoE2 only, see [../README.md](../README.md) — game-
 hard-coded AoE2 options are intentional. Everything shared is owned by the core:
 
 - **Seasons** — registered in the core season registry with the visible id
-  `kingdoms-aoe2-<guild id>-<index>` (index incremental from 1, per guild).
+  `kingdom-aoe2-<guild id>-<index>` (index incremental from 1, per guild).
   The legacy internal `s-<timestamp>` ids are a fallback only.
 - **Maps & map pools** — sourced from the core game catalog
   (`GameDataService`); the mod grafts onto the existing
@@ -70,7 +70,7 @@ hard-coded AoE2 options are intentional. Everything shared is owned by the core:
 - **Territories** — distinct from maps: a territory is backed by one
   AoE2 map but carries the mod's own function (ownership, protection).
   Its visible id is `territory:<season id>:<map key>`; the
-  `kingdoms-territories` forum (in the `games` category, built by the
+  `kingdom-territories` forum (in the `games` category, built by the
   core entity-forum engine) carries one post per territory, linked to
   its map's `aoe2-maps` post, ids shown in a footer.
 - **Map pool rotations** — the season's pool reference lives on the
@@ -95,14 +95,14 @@ The mod's season data seeds with its own CLI, by visible ids (the
 panels' footers):
 
 ```
-python -m botforge.mods.kingdoms.kingdoms_seed_cli <seed_yaml> <guild_id>
+python -m botforge.mods.kingdom.kingdom_seed_cli <seed_yaml> <guild_id>
 ```
 
 The YAML file (see the core seeds for the deploy-time pattern):
 
 ```yaml
-season_id: kingdoms-aoe2-<guild id>-<index>   # required — the footer id
-kingdoms: [Aquitaine]                        # imposed kingdom names
+season_id: kingdom-aoe2-<guild id>-<index>   # required — the footer id
+kingdom: [Aquitaine]                        # imposed kingdom names
 territories:                                 # optional initial draw
   - { map_key: arabia, owner: gaia }
   - { map_key: kawasan, owner: Aquitaine }
@@ -117,9 +117,9 @@ The territory ids are `territory:<season id>:<map key>`.
 ## Usage
 
 ```text
-/kingdoms …      — jo
+/kingdom …      — jo
 ueur : inscription, royaume, actions
-/kingdoms-admin … — admin : saison, paramètres, maps, interventions
+/kingdom-admin … — admin : saison, paramètres, maps, interventions
 ```
 
 Les salons déclarés par le mod incluent `⚔️-attaquer`,
@@ -180,7 +180,7 @@ notice Microsoft Game Content Usage Rules, affichée en tête de post).
 
 The AoE2 map catalog is enriched from Liquipedia
 (`https://liquipedia.net/ageofempires/`) — verified against the current
-implementation (`kingdoms-services`, `src/kingdoms/mapsdata/liquipedia.py`,
+implementation (`kingdom-services`, `src/kingdom/mapsdata/liquipedia.py`,
 `core/games/aoe2/content_refresh.py`, `core/services/faction_content.py`):
 
 - **Source**: the official MediaWiki API (no HTML scraping), with an
@@ -192,8 +192,8 @@ implementation (`kingdoms-services`, `src/kingdoms/mapsdata/liquipedia.py`,
   gone), declared per GitHub environment, read by deploy-env.yml then the
   env's compose.
 - **Trigger**: **on demand** — the « Sync aoe2 maps » admin button
-  (kingdoms-services #298), never at boot. The CLI variant is
-  `python -m kingdoms.core.games.aoe2.content_refresh_cli` (idempotent).
+  (kingdom-services #298), never at boot. The CLI variant is
+  `python -m kingdom.core.games.aoe2.content_refresh_cli` (idempotent).
 - **Stored per map** (the content collection, `provider: "liquipedia"`):
   `name`, `summary`, `source_url`, `image_url` (the direct file URL),
   `icon_url`, `walls`, `nomad`, `tc`, `game_versions`, `versions`, and
@@ -211,7 +211,7 @@ implementation (`kingdoms-services`, `src/kingdoms/mapsdata/liquipedia.py`,
 
 The designers' classification (`open`, `semi-open`, `closed`…) is
 deliberately **not** part of this import — it is user-entered and
-user-editable (kingdoms-services #348).
+user-editable (kingdom-services #348).
 ## Contrat des listes : 25 éléments et le two-pattern select/par-id
 
 Discord limite un sélect à **25 options** — la plateforme le respecte

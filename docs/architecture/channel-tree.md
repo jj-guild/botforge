@@ -174,14 +174,14 @@ click time, greyed by context.
    └── # decisions      ……… (open, admin)
 ```
 
-### Example — kingdoms mod (upcoming)
+### Example — kingdom mod (upcoming)
 
 ```
-📁 mods/kingdoms
-   ├── # general        ……… [menu: kingdoms-home]
+📁 mods/kingdom
+   ├── # general        ……… [menu: kingdom-home]
    ├── # discussions    ……… (open, public)
    ├── # map            ……… (readonly, sync)
-   ├── # admin          ……… [menu: kingdoms-admin]
+   ├── # admin          ……… [menu: kingdom-admin]
    └── # decisions      ……… (open, admin)
 ```
 
