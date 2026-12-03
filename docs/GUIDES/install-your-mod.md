@@ -59,6 +59,19 @@ specializable by it (pong activates tournament with its own rules).
 The kinds stay distinct in the grammar: mods install, plugins
 activate.
 
+## The one-command reinit: `discord-init`
+
+Everything below chained in ONE run — `/console <env> discord-init
+<guild|all> --confirm REINIT [--games=…] [--mods=<one>] [--lang=fr]
+[--categories=…]` — nuke, reset-data, install, ensure-tree, each step
+logged in the same narrative, the menus pinned and the players forum
+seeded LIVE (no bot restart), the whole chain idempotent (a failure
+stops at its step; re-running the same command resumes). The
+`--confirm REINIT` token is the destructive gate — without it the
+command refuses before touching anything; the game/mod names are
+validated against the registry BEFORE the first destructive step
+(unknown name = upfront refusal).
+
 ## The flow — five steps, all from the PR comments
 
 1. **Prereqs (one-time, per mod):** your roster entry claims the mod in
@@ -91,9 +104,14 @@ activate.
 | `/console <env> nuke <guild\|all> --confirm NUKE` | destructive, needs the explicit token |
 | `/console <env> reset-data <guild\|all>` | wipes the guild's persisted data only |
 | `/console <env> ensure-tree <guild\|all>` | re-provisions the platform scopes (the reset-data inverse) |
+| `/console <env> discord-init <guild\|all> --confirm REINIT` | the ONE-command reinit: nuke + reset-data + install + ensure-tree (needs the REINIT token; idempotent, resumable) |
 | `/console <env> clean-managed <guild\|all>` | deletes only what the bot created |
 | `--plugins=<p1,p2>` | **planned** (#466) — plugin activation on the same install action |
 | `/console-mod <mod> <action> --param=value` | **planned** (#422) — per-mod actions from the registry |
+
+The `<guild|all>` parameter is the target: one guild id, or `all` for
+every guild on the env's allowlist (`BOTFORGE_TEST_GUILD_IDS` — the
+CLI refuses anything outside it, fail-closed).
 
 Hard rules: `/console` **never runs on prod** (the grammar refuses
 before any dispatch); every action is gated by the roster authority
