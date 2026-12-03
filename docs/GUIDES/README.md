@@ -9,6 +9,7 @@ links to the authoritative documents instead of duplicating them.
 | Game provider developer | [game-provider.md](game-provider.md) | Integrate a new game and its external data providers |
 | Vibe coder (AI agent session) | [vibe-coder.md](vibe-coder.md) | Run a work session: issues → branch → PR → CI |
 | Game designer | [game-designer.md](game-designer.md) | Design a feature and get it built without coding |
+| Mod owner (any role) | [install-your-mod.md](install-your-mod.md) | Get a mod live on a test Discord server from a Mistral session |
 | Platform developer (maintainer) | [DEVELOPER.md](../DEVELOPER.md) + [CONVENTIONS.md](../CONVENTIONS.md) | Review, challenge, approve |
 | Org admin (one-time setup) | [rulesets.md](rulesets.md) | Create and maintain the GitHub rulesets |
 
@@ -16,6 +17,7 @@ links to the authoritative documents instead of duplicating them.
 
 - **"I want a new game feature"** → game-designer.md, then the AI agent
   reads mod-developer.md.
+- **"I want my mod on my test server"** → [install-your-mod.md](install-your-mod.md).
 - **"I want to add a game"** → game-provider.md (the developer reviews).
 - **"I am an AI session starting work"** → vibe-coder.md first, then the
   issue at hand.
