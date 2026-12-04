@@ -373,6 +373,16 @@ Prefer a ready-made shape over raw composition:
 - `PaginatedScreen(pages, mod=…, title=…)` — generic pagination when
   an archetype does not fit.
 
+## The V2 layout doctrine (the SDK's visual grammar)
+
+- **The accent-color doctrine** — a Container's color carries MEANING, constant across all surfaces: green = success/confirmed, red = error/danger, yellow = degraded/pending, `None` = neutral/informational. A session never picks a color for looks.
+- **The status-stack pattern** — several small Containers in one message, one per state, each colored: the service-dashboard shape (🟢🟡🔴 rows).
+- **The separator doctrine** — a divider line = a TOPIC change; space-only (`spacing` without divider) = breathing room within the same topic. Never two consecutive separators; each counts toward the 40-component budget.
+- **The Section option-row pattern** — an action per row is a Section with its own Button accessory: the entity-admin list, the clickable-entries family.
+- **The gallery grids** — choose the Media Gallery's ITEM COUNT for the shape: 1 = hero, 2 = columns, 3 = hero + pair, 4 = 2×2, 5–10 = mixed rows.
+- **The button-style taxonomy** — exactly ONE Primary per group (the main action, first position); Secondary = equal siblings; Success = confirm/accept; Danger = irreversible only; **Link buttons NEVER send an interaction** (a link placed where a click matters is a silent void); labels ≈ 34 chars with an emoji.
+- **Mention safety** — a mention inside a Text Display NOTIFIES like a regular message: any card that names users/roles sets `allowed_mentions` to suppress, unless the ping is the feature.
+
 ## Build-time guarantees (why the SDK exists)
 
 The SDK rejects, with a clear `UILayoutError` before anything is sent:
