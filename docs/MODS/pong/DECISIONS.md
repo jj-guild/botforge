@@ -427,6 +427,23 @@ provider**; every tournament is a provisioned instance.
   the final recap, the hall-of-fame post and the tournament's
   communications; the per-tournament `media-kit` channel is
   dropped.
+- **D-PONG-051 — The hidden tournament ratings (ratchet, seeding,
+  admin-only).** Every player carries a `tournament_elo` and a
+  `tournament_elo_max` in the guild's `tournament:<guild>:ratings`
+  namespace. First touch = the live elo (both fields); every profile
+  refresh ratchets: `tournament_elo = max(tournament_elo, live_elo)`
+  — the live elo only ever hovers around the real level, so a higher
+  reading catches the tournament elo up in ONE step (the Marcel case:
+  1200 in January, 1600 in May — no collapse to chase), a lower
+  reading changes nothing. Match results walk the tournament elo
+  (part D computes the deltas), the max tracks the peak. The ratings
+  are admin-visible and admin-editable (audited override), never
+  player-facing (D-PONG-027). The seeding formula generalizes
+  D-PONG-007: `(2×tournament_elo + tournament_elo_max) // 3`, frozen
+  on the roster entry at `start` — where every enrolled profile is
+  refreshed at the SAME moment (one ranking snapshot for all the
+  players, the owner's rule). Implemented in part A
+  (botforge-services#488).
 
 ## Open
 
