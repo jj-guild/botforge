@@ -27,6 +27,42 @@ guard test is a story, not a memory.
 
 ## Scope: platform code (botforge-services)
 
+### 2026-12-04 — A private category locked the bot outside its own guild surface (403 50001)
+- Symptom: after the private-band apply, every channel inside the private categories answered `403 50001 Missing Access`; the bot could not even delete them (`nuke` degraded).
+- Root cause: the @everyone deny on the category locks out the bot too when the bot's own allow does not land FIRST; a create-then-restrict window leaves the bot outside.
+- Fix: the category's overwrites ride the CREATION call — the deny @everyone and the bot's allow land together (`ensure_category(name, overwrites)`), and the adoption band applies the bot's allow BEFORE the deny (botforge-services `2d64745c` → `e82fb488`).
+- Guard: `test_a_scope_provisions_category_and_channels` + the born-private overwrite tests (`tests/unit/test_discord/test_panels_provisioning.py`).
+
+### 2026-12-04 — The private category's creation refused outright (403 50013)
+- Symptom: `create_category` with overwrites answered `403 50013 Missing Permissions` on a bot that owns manage_channels.
+- Root cause: the API refuses an overwrite that GRANTS a permission the requester lacks, and refuses a SELF-GRANT of management permissions (manage_channels/roles/threads) without Administrator — evidenced live: the fresh admin channel accepted view/send/manage_messages self-overwrites while the creation carrying manage_channels/roles was refused.
+- Fix: the bot's allow is VIEW ONLY (the lockout-prevention), masked against nothing — management rides the guild-wide permissions; a refused creation falls back to plain-then-band (botforge-services `ae76ef41`).
+- Guard: `test_the_creation_allow_is_view_only` and `test_a_refused_creation_falls_back_plain_then_the_band_heals`.
+
+### 2026-12-04 — The aoe2 folder never provisioned (TypeError: overwrites expects a dict)
+- Symptom: every PUBLIC scope's category creation died with `TypeError: overwrites parameter expects a dict.` — the game folder, its pins and its mirrors all missing while the private folders provisioned.
+- Root cause: discord.py's `_create_channel` expects a Mapping and treats `None` as an invalid value (the default is `MISSING`, not None) — passing `overwrites=None` explicitly raised before the API call; the public scopes pass no overwrites at all.
+- Fix: the kwarg rides the call only when overwrites exist; the mock mirrors the validation so tests catch the shape (botforge-services `99f71c8f`).
+- Guard: `MockGuild.create_category` raises the same TypeError — every provisioning test fails without the fix.
+
+### 2026-12-04 — The games/mods catalogs provisioned zero post on a fresh install
+- Symptom: the pinned menus landed, the aoe2 mirrors filled, the two `catalogue` forums stayed EMPTY — no error anywhere.
+- Root cause: the catalog sync iterates the guild-access platform globals that the BOT BUILD populates (`set_guild_access_platform`, factory) — the headless console runner never ran the boot, so it iterated an empty platform and silently synced nothing.
+- Fix: `build_console_wirings` populates the platform with the factory's own inputs (games dir, enabled mods, required_games pairs, default-actives) (botforge-services `5d4c8186`).
+- Guard: `test_the_headless_wiring_populates_the_platform` (tests/unit/test_console_ops_runner.py).
+
+### 2026-12-04 — The pinned menus landed with greyed action buttons
+- Symptom: the freshly pinned menus rendered the language, import-map and create-pool buttons DISABLED, while the live bot wired them all.
+- Root cause: a declared action without a handler renders disabled (never a dead button) — and the headless process that RENDERS the pin wires nothing, so every action button baked disabled into the pinned message; the live bot only refreshes a pin when its inputs change.
+- Fix: the runner wires facade handlers for every declared action before building the pins — the buttons render enabled, the LIVE bot's handlers answer the clicks (same custom ids) (botforge-services `78ca1047`).
+- Guard: `test_the_headless_pin_renders_declared_actions_enabled`.
+
+### 2026-12-04 — A readonly channel opened inside a private category
+- Symptom: the mods catalog forum was readable by everyone inside the private mods category (the games/mods asymmetry).
+- Root cause: an @everyone overwrite WITHOUT `view_channel=False` DETACHES the channel from its category's deny — a `readonly` band (send denied, view untouched) re-opens the channel to the role's base permissions.
+- Fix: a readonly channel inside a private category keeps the view deny in its band; the mods catalog is an admin channel like the games one (botforge-services `3f90ac94`).
+- Guard: `test_a_readonly_channel_in_a_private_category_stays_private`.
+
 ### 2026-11-23 — The match cards' elo lines vanished silently
 - Symptom: the profile panels rendered NO 1v1/TG elo lines under the
   seats, with no error on the bot side; the game-aoe2 log carried

@@ -1,6 +1,6 @@
 ---
 name: mod-lore
-description: Load the lore of the mod the human wants to work on — docs/MODS/<mod>/ (README, RULES, ENVIRONMENT, DECISIONS, REFERENCE + extras) — at the start of every session that touches a mod (its code in botforge-services, its docs, its Discord surfaces, its issues). If the mod has no docs yet, say so and help scaffold them from docs/MODS/TEMPLATE/. Use whenever the human says they want to work on a mod (any mod, e.g. kingdoms).
+description: Load the lore of the mod the human wants to work on — docs/MODS/<mod>/ (README, RULES, ENVIRONMENT, DECISIONS, REFERENCE + extras) — at the start of every session that touches a mod (its code in botforge-services, its docs, its Discord surfaces, its issues). If the mod has no docs yet, say so and help scaffold them from docs/MODS/TEMPLATE/. Use whenever the human says they want to work on a mod (any mod, e.g. kingdom).
 ---
 
 # Mod lore — where to find it, when to read it
@@ -18,7 +18,7 @@ prompt, never from here.
 ## When this skill loads
 
 The human says they want to work on a mod — *"I want to work on the
-kingdoms mod"*, *"let's continue the ladder"* — or the task touches a
+kingdom mod"*, *"let's continue the ladder"* — or the task touches a
 mod's code (`modules/mods/<mod>/` in botforge-services), docs, Discord
 surfaces, issues or PRs. Resolve the mod name from the request (ask via
 UI select if ambiguous), then apply the procedure below.
@@ -45,7 +45,7 @@ UI select if ambiguous), then apply the procedure below.
    missing block and fill it with the designer — then `RULES.md`,
    `ENVIRONMENT.md`, `TESTS.md`),
    then `DECISIONS.md` and `REFERENCE.md` when present, then every
-   mod-specific extra (e.g. kingdoms' `CADASTRE.md`, `PROMISES.md`,
+   mod-specific extra (e.g. kingdom' `CADASTRE.md`, `PROMISES.md`,
    `CIVILIZATIONS.md`).
 4. **Precedence**: `REFERENCE.md` (the designer's functional reference)
    is the functional source of truth; `DECISIONS.md` wins over both.

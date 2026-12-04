@@ -59,7 +59,8 @@ single-writer like everything). The per-workflow details are in
 | `/status <env>` | The env's stack status |
 | `/start`, `/stop`, `/restart <env>` | Stack lifecycle |
 | `/seed <env>` | Run the env's seed job |
-| `/console <env> <action> <guild\|all> [--confirm NUKE]` | The console ops — `clean-managed`, `nuke` (needs `--confirm NUKE`), `reset-data`, `install --games=… --mods=…` — **never on prod** |
+| `/console <env> discord-init <guild\|all> --confirm REINIT` | The one-command reinit: nuke + reset-data + install + ensure-tree — menus pinned and forum seeded live, no restart; needs the REINIT token |
+| `/console <env> <action> <guild\|all> [--confirm NUKE]` | The console ops — `clean-managed`, `nuke` (needs `--confirm NUKE`), `reset-data`, `install --mods=<m> [--games=<g1,g2>]`, `ensure-tree` — **never on prod**. A server runs **0 or 1 mod** (more is refused); a mod's `required_games` chain is implicit — `--games` only names a game no installed mod requires; `--plugins=` is planned (#466). See [GUIDES/install-your-mod.md](../../../docs/GUIDES/install-your-mod.md) for the flow and [GUIDES/console-commands.md](../../../docs/GUIDES/console-commands.md) for the complete command reference |
 | `/rollback <env>` | Re-pin and redeploy the previous state |
 | `/dump-db`, `/reset-env`, `/clean-env`, `/clear-db <env>` | The destructive family — capability-checked, confirmed |
 

@@ -232,7 +232,7 @@ hack, never the double-nested `cogs.<name>` path.
 ### Who the mod talks to, and how
 
 - **Its own service** — through the gRPC singleton:
-  `mod_service("<mod>").stack()` / `.service()` (e.g. `stack.kingdoms`,
+  `mod_service("<mod>").stack()` / `.service()` (e.g. `stack.kingdom`,
   `stack.attacks`…). A cog never builds the stack by hand.
 - **Core platform services by NAME, via the seams** — `IPlatform`
   (`send_dm`/`edit_dm`/`delete_dm` #407, `create_channel`/`delete_channel`

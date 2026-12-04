@@ -261,7 +261,7 @@ admin panel, settings channel or guild-level pickers (locale, timezone):
 ## The pseudo-embed card contract (shared entity cards, #321)
 
 Every catalog card — maps, map pools, civs/factions, and every mod
-resource card to come (kingdoms territories, ladder objects) — follows
+resource card to come (kingdom territories, ladder objects) — follows
 ONE shared template: `botforge.discord.ui.entity_cards`
 (`EntityCardSpec` + `build_entity_card`, with the `map_card` /
 `pool_card` / `civ_card` wrappers). The layout, the pseudo-embed
@@ -303,7 +303,7 @@ template owns the layout, the text budget, the two ids and the
 chrome labels; the caller owns the data and the buttons::
 
     view = (
-        EntityCardBuilder("kingdoms:territory:t1", "Anjou", locale=locale)
+        EntityCardBuilder("kingdom:territory:t1", "Anjou", locale=locale)
         .subtitle("Comté · féodal")
         .props("Ressource : blé")
         .description(summary)
@@ -372,6 +372,16 @@ Prefer a ready-made shape over raw composition:
   report with optional links and thumbnail.
 - `PaginatedScreen(pages, mod=…, title=…)` — generic pagination when
   an archetype does not fit.
+
+## The V2 layout doctrine (the SDK's visual grammar)
+
+- **The accent-color doctrine** — a Container's color carries MEANING, constant across all surfaces: green = success/confirmed, red = error/danger, yellow = degraded/pending, `None` = neutral/informational. A session never picks a color for looks.
+- **The status-stack pattern** — several small Containers in one message, one per state, each colored: the service-dashboard shape (🟢🟡🔴 rows).
+- **The separator doctrine** — a divider line = a TOPIC change; space-only (`spacing` without divider) = breathing room within the same topic. Never two consecutive separators; each counts toward the 40-component budget.
+- **The Section option-row pattern** — an action per row is a Section with its own Button accessory: the entity-admin list, the clickable-entries family.
+- **The gallery grids** — choose the Media Gallery's ITEM COUNT for the shape: 1 = hero, 2 = columns, 3 = hero + pair, 4 = 2×2, 5–10 = mixed rows.
+- **The button-style taxonomy** — exactly ONE Primary per group (the main action, first position); Secondary = equal siblings; Success = confirm/accept; Danger = irreversible only; **Link buttons NEVER send an interaction** (a link placed where a click matters is a silent void); labels ≈ 34 chars with an emoji.
+- **Mention safety** — a mention inside a Text Display NOTIFIES like a regular message: any card that names users/roles sets `allowed_mentions` to suppress, unless the ping is the feature.
 
 ## Build-time guarantees (why the SDK exists)
 

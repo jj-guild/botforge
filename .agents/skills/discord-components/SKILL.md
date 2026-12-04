@@ -14,6 +14,32 @@ description: Build Discord components the right way (discord.py / Components V2)
 - **Emojis** — only API-validated symbols. Discord silently rejects unknown U+1F5xx symbols with 50035 (Invalid emoji) — one bad codepoint can kill buttons in production while the whole test suite stays green. Keep an allowlist and validate any new symbol live before adding it; a guard test should fail the build on unallowlisted 1F5xx codepoints.
 - **Timestamps** — use the `<t:...>` mention format, never pre-formatted date strings.
 
+## The Components V2 budgets (stated together, checked together)
+
+- **40 components TOTAL per message**, nested included — a Container's children count, a Media Gallery counts as **1** (its items are not components). A rich deck of cards blows it with a 50035 nobody traces back here.
+- **4000 characters** of shared text budget across every Text Display of the message.
+- Each Separator counts toward the 40 — never two consecutive separators for "more space".
+
+## The V2 component reference (brick by brick)
+
+- **Container (type 17)** — the modern embed: `accent_color` (int — hex→decimal, `0x5865F2`), spoiler container (`spoiler=True`), **never nested inside another Container** (50035); several per message allowed, each keeps its own color.
+- **File (type 13)** — `attachment://name` ONLY (never `https://`); one file per component; an attachment NOT referenced by a component is never shown.
+- **Section (type 9)** — 1–3 Text Displays + a REQUIRED accessory (Thumbnail or Button). Text alone does not make a Section — that is a bare Text Display.
+- **Thumbnail (type 11)** — Section accessory only, images only; `description` = the alt text (accessibility, 1024 max) — `user.display_avatar.url` for avatars.
+- **Media Gallery (type 12)** — 1–10 items; per-item spoiler. The items are NOT components (the gallery counts as 1 toward the 40 budget).
+- **Separator (type 14)** — `divider` (default `True`) + `spacing` (`1` small, `2` large).
+- **Text Display (type 10) cheat sheet** — `#`/`##`/`###` headings, **`-#` subtext** (small grey — card credits), `<t:...:R>` relative timestamps, lists, quotes.
+
+## The V2 foundations (written once, true everywhere)
+
+- **The flag `32768` (`1 << 15`)** — a V2 message carries NO `content`/`embeds`/`poll`/`stickers`; a V2 message STAYS V2 (an edit never reverts it); ephemeral adds `64` → `32832`.
+- **`id` vs `custom_id`** — `id` addresses a component WITHIN the message (targeted edits — the staleness-refresh machinery); `0` = empty; `custom_id` is what a click returns.
+- **The V2-vs-embeds table**: `content` → Text Display, embed → Container, one-image+thumbnail → Media Gallery + Section accessories, buttons anywhere, fixed order → free order.
+
+## Mention safety (`allowed_mentions`)
+
+A mention inside a Text Display **NOTIFIES like a regular message**. Any card that names users or roles (candidate dashboards, enrollments, credits) must set `allowed_mentions: {parse: []}` — unless the ping IS the feature.
+
 ## Wire traps (all fail silently)
 
 - **The 3-second rule.** Discord invalidates an interaction ~3 s after it fires → `NotFound 10062 (Unknown interaction)`. Ack first (`defer()` or an in-place `edit_message`), do the slow work after, answer via followup.

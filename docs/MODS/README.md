@@ -29,13 +29,13 @@ The standard file set (copy from `TEMPLATE/` when creating the mod):
 | `REFERENCE.md` | when a reference plan exists | the designer's functional reference (moved here from `docs/PLANS/`) |
 | `TESTS.md` | yes (shipped behavior) | the test scenarios (`SC-<MOD>-NNN`, Given/When/Then) — each has ONE test in `modules/mods/<mod>/tests/test_scenarios.py`, run by CI and cross-checked by validate_docs |
 | `CHANGELOG.md` | optional | the mod's own history |
-| any mod-specific file | optional | e.g. kingdoms' `CADASTRE.md`, `PROMISES.md`, `CIVILIZATIONS.md` |
+| any mod-specific file | optional | e.g. kingdom' `CADASTRE.md`, `PROMISES.md`, `CIVILIZATIONS.md` |
 
 ### Mod doc status
 
 | Mod dir | Status | Note |
 | ------- | ------ | ---- |
-| `kingdoms/` | current | the active mod (Season II reference in `REFERENCE.md`) |
+| `kingdom/` | current | the active mod (Season II reference in `REFERENCE.md`) |
 | `TEMPLATE/` | scaffold | copied when creating a new mod |
 
 The old `ladder/` and `register/` doc sets were relics and have been deleted (2026-11-20).
@@ -58,7 +58,7 @@ what is specific to that session.
 
 A mod is normally game-agnostic (it may declare `allowed_games`, but its
 logic never depends on one game's data). Some mods are **game-bound by
-design**: their whole concept targets a single game (e.g. `kingdoms` is
+design**: their whole concept targets a single game (e.g. `kingdom` is
 AoE2-only, because its map/civilization meta-game only makes sense there).
 
 A game-bound mod MAY hard-code its game key and game-specific options,
@@ -136,7 +136,7 @@ Every mod — developed, scoped, specified, shaped or a vague idea — is listed
 with its maturity level, categories and links in the
 [**mod catalogue**](CATALOGUE.md). The catalogue is the game designers'
 entry point for browsing and **prioritizing** ideas; the linked issue or doc
-holds the decisions. The kingdoms design docs live under [kingdoms/](kingdoms/) — they describe
+holds the decisions. The kingdom design docs live under [kingdom/](kingdom/) — they describe
 the target behavior, not shipped code.
 
 ## Mod version history

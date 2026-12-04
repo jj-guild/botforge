@@ -3,7 +3,7 @@
 > Verbatim reference provided by the game designer (Season II).
 > This document is the **functional source of truth** for the Kingdoms mod.
 > Validated decisions taken after this document was written are recorded in
-> [DECISIONS.md](../../MODS/kingdoms/DECISIONS.md) — where the two disagree,
+> [DECISIONS.md](../../MODS/kingdom/DECISIONS.md) — where the two disagree,
 > the decisions win. Anything not defined here or in DECISIONS.md is
 > **À DÉFINIR** and must not be invented by an implementation.
 
