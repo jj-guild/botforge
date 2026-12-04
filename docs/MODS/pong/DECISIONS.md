@@ -444,6 +444,23 @@ provider**; every tournament is a provisioned instance.
   refreshed at the SAME moment (one ranking snapshot for all the
   players, the owner's rule). Implemented in part A
   (botforge-services#488).
+- **D-PONG-052 — The bulk import of an existing player base (roster
+  candidates, consent preserved).** An admin may feed the registry an
+  existing player base (CSV/JSON export of a Discord server's
+  players): `import_candidates(tournament_id, players=[...])` lands
+  every entry as a CANDIDATE — the consent gate stays closed, the
+  enrollment itself remains a deliberate validation (a click, a
+  confirmation), exactly as for a self-applied candidate. Live
+  entries are kept untouched (never a downgrade), a departed entry
+  reopens in place (the embedded id pair is the uniqueness). The
+  ratings ratchet per imported player (D-PONG-051's first touch = the
+  live elo when the import carries one). The import runs on a DRAFT,
+  OPEN or ENROLLING tournament only ("an import lands before or
+  during the enrollment"), is idempotent, requires a `discord_id` per
+  entry, and returns `{"imported": n, "kept": m}` so the surface can
+  offer a dry-run read before the real call. One batch, one audit
+  line (`tournament.roster`, action `import`). Implemented in part A
+  (botforge-services#488).
 
 ## Open
 
