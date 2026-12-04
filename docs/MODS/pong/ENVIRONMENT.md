@@ -57,63 +57,66 @@ above.
 
 ## Channels and roles
 
-Channels and roles **declared** by the mod in its declaration YAML
-(`modules/mods/pong/conf/mod.yaml`, botforge-services). Channels
-are addressed by mod-scoped category keys (`pong:<key>`); roles by
-logical keys. The core provisions them through `ModRegistry` +
-`ChannelService`/`RoleService` (botforge-services#26); never any
-platform category here.
+Two tiers (D-PONG-039..050): ONE permanent **main category** owned
+by the mod, and a **provisioned template per tournament instance**.
+Channels are addressed by mod-scoped keys; roles by logical keys.
+The core provisions them through `ModRegistry` + provisioning;
+never any platform category here.
 
-### Categories (mod-scoped)
+### Main category (permanent)
 
-| Key | Display name | Admin only | Access roles |
-| --- | --------------- | ----------- | ------------- |
-| `pong:ladder` | AOE Pong | no | `member`, `admin` |
-| `pong:tables` | AOE Pong — Tables | no | `member`, `admin` |
-| `pong:admin` | AOE Pong — Staff | yes | `admin` |
-| `pong:archive` | AOE Pong — Archive | no (read-only) | `member`, `admin` |
+| Key | Name | Kind | Access | Role |
+| --- | ---- | ---- | ------ | ---- |
+| `annonces` | annonces | text | read | new-tournament discovery, mod news |
+| `questions` | questions | text | public | bot/general questions |
+| `hall-of-fame` | hall of fame | forum | read | one post per tournament (D-PONG-047/048) |
+| `admins` | admins | text | admin | staff lounge + the admin-only usage view |
+| `casts` | casts | text | public | cast announcements, all tournaments |
 
-### Channels
+### Tournament template (provisioned per instance, in its locale)
 
-| Key | Name | Group | Kind | Access |
-| --- | --------------- | ------ | ---- | ----- |
-| `pong:announcements` | annonces-pong | ladder | text | players (read), admins (post); table list **without any level order** (D-PONG-014) |
-| `pong:bot-commands` | bot-commands | ladder | text | players (commands, including `/recap` as an ephemeral reply) |
-| `pong:tutorial` | tutoriel | ladder | text | public read; pinned how-to (registration, enrollment, caster signup) (D-PONG-030) |
-| `pong:register_player` | register-as-a-player | ladder | text | public read; guided registration front door (`pong:register` button; identity via the core `/home` > Profil route) (D-PONG-030) |
-| `pong:register_caster` | register-as-a-caster | ladder | text | public read; caster signup, cumulable with the player role (D-PONG-027, US-043) |
-| `pong:infos` | infos | ladder | text | wizard-edited tournament info (audience, base preset links, map pack, handbook) (D-PONG-030) |
-| `pong:media_kit` | media-kit | ladder | text | logo and tournament graphics (D-PONG-028/030) |
-| `pong:enroll` | register | ladder | text | enrollment, players write (D-PONG-030) |
-| `pong:schedule` | match-scheduled | ladder | text (bot-managed board) | read for everyone, written by the bot (`/update_date`) and admins (D-PONG-032) |
-| `pong:cast_studio` | cast-studio | ladder | voice | optional cast voice channel, wizard **default off** (D-PONG-034) |
-| `pong:records` | records (results) | ladder | text | players, casters **read**; the bot posts the result card on validation (D-PONG-033) |
-| `pong:casting` | casting | ladder | text | public read |
-| `pong:table_<slug>` | table-<neutral name> | tables | text | the table's `member`s + admins (channels **generated** per round, neutral names with no level number; D-PONG-014/RG-TAB-5, created at open, moved read-only to `pong:archive` at close (D-PONG-031)) |
-| `pong:admins` | admins | admin | text | staff discussion space (D-PONG-030) |
-| `pong:roster` | roster | admin | text | staff-restricted; roster-export destination (D-PONG-027, SC-031) |
+| Key | Name | Kind | Access | Role |
+| --- | ---- | ---- | ------ | ---- |
+| `annonces-$nom` | annonces-$nom | text | read | one-way megaphone |
+| `helper` | helper | text | read | minimal, generated, action-oriented (D-PONG-041) |
+| `handbook` | handbook | text | read | the rulebook, in the tournament's locale |
+| `questions` | questions | text | public | this tournament's contract |
+| `registrations` | registrations | text | public read | the Enroll panel is pinned here (D-PONG-042) |
+| `records` | records | text | read | bot-written result cards (D-PONG-033) |
+| `planification` | planification | text | read | the pinned schedule board (D-PONG-046) |
+
+`$nom` is the instance's slug (derived from the tournament name
+at creation). Every provisioned name follows the tournament's
+locale (D-PONG-040).
+
+### Per-round categories (generated)
+
+Each round provisions its own category (e.g. "🏓 S5 · R2") with
+its table channels inside: neutral names (D-PONG-014), players
+tagged at creation, grants pair + staff + casters (D-PONG-027);
+division channels are generated the same way (D-PONG-044). At
+round close the channels move read-only to the mod's archive
+category and the empty round category is deleted; the archive
+purges on retention (14 days default, 7 when the guild runs
+tight — the wizard shows the headroom, D-PONG-049).
 
 ### Roles
 
-The role trio uses the platform's standard keys (`candidate`,
-`member`, `admin`, like the kingdoms mod), with mod-specific
-extras for the waitlist and casters. The trio stays
-mod-level in v1; per-tournament roles are the v2 multi-tournament
-pattern (D-PONG-026).
+Staff, Caster and the transitory states stay **mod-level**; a
+tournament's players carry exactly ONE participants role, kept
+after close as a veteran badge (D-PONG-043).
 
-| Key | Display name | What it gates |
-| --- | --------------- | --------------- |
-| `candidate` | Pong Candidat | registration done (front-door consent, RG-REG-1), not yet enrolled in the season |
-| `member` | Pong Joueur | enrolled player of the season (ladder + tables channels) |
-| `pong_waitlist` | Pong Waitlist | candidate enrolled after the enrollment window closed (D-PONG-015); waiting for a pair (RG-TAB-3/4) |
-| `admin` | Pong Admin | staff category, mod console, admin ops |
-| `pong_caster` | Pong Caster | cast announcements (descriptive role, open stream) |
+| Key | Display name | Scope | What it gates |
+| --- | --------------- | ----- | --------------- |
+| `candidate` | Pong Candidat | mod | registration done, not enrolled (D-PONG-036) |
+| `member` | Pong Joueur | tournament | enrolled player of a tournament |
+| `pong_waitlist` | Pong Waitlist | mod | enrolled after the window (D-PONG-015) |
+| `admin` | Pong Admin | mod | staff, console, admin ops |
+| `pong_caster` | Pong Caster | mod | casting (descriptive, open stream) |
 
-## Season configuration
+## Tournament configuration
 
-Seasons are registered in the core's season registry with the
-visible game-scoped id `pong-aoe2-<guild id>-<index>` (the mod never
-runs its own counter). At season activation: map pool (core
+Tournaments are registered in the core's tournament registry (the season registry generalized, D-PONG-038) with visible game-scoped ids (the mod never runs its own counter). At tournament activation: map pool (core
 reference), presets (map + civ `base_preset`), `bo_format`,
 `rounds_per_season` (4), `round_grace_days` (3), `move_policy`
 resolved by `move_policy_schedule: alternate` (S1 classic, S2
