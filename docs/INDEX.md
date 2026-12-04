@@ -32,6 +32,7 @@ page routes you to the answer. Read this page, not the whole docs tree.
 | I am a game designer / mod dev / provider dev / vibe coder | [GUIDES/](GUIDES/README.md) — the per-role guides |
 | I want to join the platform — what do I need? | [GUIDES/join-the-platform.md](GUIDES/join-the-platform.md) — GitHub + Mistral accounts, connector, runner, CLA |
 | How do I get my mod live on my test Discord server (from a Mistral session)? | [GUIDES/install-your-mod.md](GUIDES/install-your-mod.md) — taxonomy (mod vs plugin vs game), the implicit `required_games` chain, the `/deploy` → `/console install` flow |
+| What are ALL the console/ops commands, their grammar and gates? | [GUIDES/console-commands.md](GUIDES/console-commands.md) — the complete PR-comment command reference (console family, deploy, logs, destructive family) |
 | What is the roadmap? What depends on what? | [generated/ROADMAP.md](https://github.com/jj-guild/botforge/blob/sync/generated-artifacts/generated/ROADMAP.md) + [DEPENDENCIES.md](https://github.com/jj-guild/botforge/blob/sync/generated-artifacts/generated/DEPENDENCIES.md) — both **generated**, never edited |
 
 ## The three laws (if you read nothing else)

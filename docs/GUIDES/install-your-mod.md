@@ -102,6 +102,10 @@ validated against the registry BEFORE the first destructive step
 
 ## The grammar, current and planned
 
+The COMPLETE command reference (every action, every option, every
+other PR-comment command) lives in
+[console-commands.md](console-commands.md).
+
 | Command | Notes |
 |---|---|
 | `/console <env> install <guild\|all> [--mods m] [--games g1,g2] [--lang fr] [--categories games/aoe2,bot]` | 0 or 1 mod — more is refused; games implied by the mod's conf chain; `--lang` forces the provisioning language; `--categories` converges the platform tree to the listed scopes |
