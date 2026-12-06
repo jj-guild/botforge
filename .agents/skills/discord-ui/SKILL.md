@@ -413,6 +413,35 @@ this with `ComponentValidationError`). The rule:
 - embeds (`UIEmbed`) are the reverse: they ride `embeds=`, never a
   `LayoutView`.
 
+## The ephemeral-view contract (the #433 audit — binding)
+
+Every `discord.ui.View` sent ephemeral (or pinned) is one of three
+classes, and the class decides what a click does after a restart:
+
+1. **Persistent** — all state rides the custom_id (template-registered
+   `DynamicItem`s, re-registered at every `setup_hook`): the pinned/home
+   menus (`home:open:<id>`), the declared views' router
+   (`view:open:` / `view:act:`), the persistent pager
+   (`<mod>:page:<n>`), the profile/sync/live items, the mod flows, and
+   the wizard steps (`<mod>:wizard:<session>:<step>:pick|ok` — the
+   session's partial state persists server-side, TTL = wizard
+   timeout, `from_custom_id` rebuilds the step: a mid-wizard restart
+   RESUMES).
+2. **Restart-degradable** — legitimately session-bound surfaces
+   (class-based views with bound-method callbacks, the SDK bricks'
+   one-shot `Action`/`SelectMenu`, modals): after a restart the click
+   is ANSWERED by the dead-letter catch-all — "the session expired,
+   restart the flow" (i18n), logged with the orphan custom_id — never
+   silence.
+3. **TO FIX** — a closure-callback view outside the wizard engine
+   (`item.callback = _local`): the state lives in the process memory,
+   the click dies silently at reboot. The architecture guard
+   (`tests/architecture/test_ephemeral_views.py` in botforge-services)
+   fails the build on this shape; the wizard pattern rides the engine
+   (`register_wizard_step` + `ask_select`/`ask_confirm`), never
+   hand-rolled closures. A dynamic item's template never exceeds the
+   100-char custom_id budget (the runtime builder fails fast too).
+
 ## Testing
 
 - Unit: assert on the serialized wire (`view.to_components()`), with
