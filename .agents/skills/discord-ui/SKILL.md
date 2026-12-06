@@ -545,7 +545,9 @@ The rules the registry enforces (the tests reject the drifts):
   from the declared tree — links, access bands), navigates, and
   reaches the admin surface. The same contract for every game and
   mod to come;
-- every view carries its id as its `-#` footer;
+- every view carries its id as its `-#` footer, next to the
+  last-render date (`<id> — <t:…:F>`, stamped by the id seam at every
+  render, #467);
 - the platform caps: 20 maps/pool, 20 active pools/guild, 20 games,
   20 mods.
 
@@ -646,7 +648,10 @@ source of truth, the code is its executable mirror.
   `botforge.core.ids.footer` (or `MenuSpec.view_id` on the menu
   template). The id is the anchor every human feedback refers to:
   "the Create button on `view:games:pools:manage` is broken" — no
-  view ships without one.
+  view ships without one. Next to the id, the same seam stamps the
+  **last-render date** (`<id> — <t:…:F>`, a Discord timestamp localized
+  per viewer): it rides `footer()`/`build_view` and refreshes at
+  EVERY render — callers never add it (#467).
 
 ## Proactivity mandate (know the whole discord.py surface)
 
