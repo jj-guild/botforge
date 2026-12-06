@@ -16,7 +16,7 @@ Shared rules:
 
 ### `menu:home`
 
-_menu_ — pinned in `root/general`.
+_menu_ — pinned in `bot/general`.
 
 Buttons:
 
@@ -139,15 +139,12 @@ The scopes the platform provisions — the channels and categories the
 sync button recreates. A channel: `key` (stable id), `label` (i18n key),
 `kind` (text|forum), `access` (public|readonly|admin).
 
-### `root`
-
-- `general` — ui.panels.channels.general · text · readonly
-- `discussions` — ui.panels.channels.discussions · text · public
-
 ### `bot`
 
 Category: `ui.panels.categories.bot`.
 
+- `general` — ui.panels.channels.general · text · readonly
+- `discussions` — ui.panels.channels.discussions · text · public
 - `logs` — ui.panels.channels.logs · text · admin
 - `admin` — ui.panels.channels.admin · text · admin
 - `decisions` — ui.panels.channels.decisions · text · admin
