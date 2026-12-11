@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: botforge.discord.registration_platform</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="botforge.html" class="white">botforge</a>.<a href="botforge.discord.html" class="white">discord</a>.registration_platform</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:SOURCE_ROOT/discord/registration_platform.py">SOURCE_ROOT/discord/registration_platform.py</a></td></tr></table>
+    <p><span class="code">Discord-side&nbsp;adapters&nbsp;for&nbsp;the&nbsp;registration&nbsp;stack&nbsp;(botforge-services#133).<br>
+&nbsp;<br>
+Production&nbsp;wiring&nbsp;of&nbsp;the&nbsp;RegistrationService&nbsp;seams:&nbsp;the&nbsp;Mongo&nbsp;adapter<br>
+for&nbsp;the&nbsp;game-side&nbsp;profile&nbsp;bindings,&nbsp;and&nbsp;the&nbsp;AoE2&nbsp;profile-validation<br>
+seam&nbsp;—&nbsp;a&nbsp;profile&nbsp;id&nbsp;is&nbsp;valid&nbsp;when&nbsp;the&nbsp;provider&nbsp;(ext-librematch&nbsp;via&nbsp;the<br>
+botforge.v1.Game&nbsp;contract)&nbsp;can&nbsp;resolve&nbsp;its&nbsp;stats.<br>
+&nbsp;<br>
+Account&nbsp;identification&nbsp;(owner&nbsp;direction&nbsp;2026-11-20):&nbsp;the&nbsp;player&nbsp;binds<br>
+by&nbsp;their&nbsp;IN-GAME&nbsp;NAME&nbsp;(the&nbsp;alias&nbsp;search&nbsp;answers&nbsp;homonym&nbsp;candidates<br>
+with&nbsp;clan/country/Elo&nbsp;to&nbsp;pick&nbsp;from)&nbsp;or&nbsp;their&nbsp;RELIC&nbsp;ID.&nbsp;The&nbsp;aoe2insights<br>
+user-id&nbsp;resolution&nbsp;is&nbsp;GONE&nbsp;—&nbsp;the&nbsp;site&nbsp;blocks&nbsp;this&nbsp;server's&nbsp;egress&nbsp;with<br>
+a&nbsp;Cloudflare&nbsp;filter,&nbsp;no&nbsp;id-resolution&nbsp;path&nbsp;survives;&nbsp;the&nbsp;player-facing<br>
+doc&nbsp;explains&nbsp;how&nbsp;to&nbsp;copy&nbsp;the&nbsp;Relic&nbsp;ID&nbsp;from&nbsp;under&nbsp;their&nbsp;avatar<br>
+(docs/DEVELOPMENT/PLAYER-FLOWS&nbsp;→&nbsp;aoe2&nbsp;Relic&nbsp;ID).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="logging.html">logging</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#RuntimeError">builtins.RuntimeError</a>(<a href="builtins.html#Exception">builtins.Exception</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="botforge.discord.registration_platform.html#ProviderStatsUnavailableError">ProviderStatsUnavailableError</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="botforge.discord.registration_platform.html#Aoe2ProfileValidationSeam">Aoe2ProfileValidationSeam</a>
+</dt><dt class="heading-text"><a href="botforge.discord.registration_platform.html#MongoRegistrationDatabase">MongoRegistrationDatabase</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Aoe2ProfileValidationSeam">class <strong>Aoe2ProfileValidationSeam</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Aoe2ProfileValidationSeam">Aoe2ProfileValidationSeam</a>(provider_uri:&nbsp;'str&nbsp;|&nbsp;None'&nbsp;=&nbsp;None)&nbsp;-&amp;gt;&nbsp;'None'<br>
+&nbsp;<br>
+AoE2&nbsp;profile&nbsp;validation&nbsp;through&nbsp;the&nbsp;provider&nbsp;(botforge.v1.Game).<br>
+&nbsp;<br>
+A&nbsp;profile&nbsp;id&nbsp;is&nbsp;valid&nbsp;when&nbsp;the&nbsp;configured&nbsp;provider&nbsp;can&nbsp;resolve&nbsp;its<br>
+stats.&nbsp;With&nbsp;no&nbsp;provider&nbsp;URI&nbsp;(local&nbsp;runs),&nbsp;every&nbsp;id&nbsp;is&nbsp;rejected&nbsp;—<br>
+validation&nbsp;is&nbsp;the&nbsp;whole&nbsp;point&nbsp;of&nbsp;the&nbsp;binding&nbsp;(reference&nbsp;§0/§6).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Aoe2ProfileValidationSeam-__init__"><strong>__init__</strong></a>(self, provider_uri: 'str | None' = None) -&gt; 'None'</dt><dd><span class="code">Read&nbsp;the&nbsp;provider&nbsp;address&nbsp;from&nbsp;the&nbsp;environment&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+The&nbsp;docker-network&nbsp;default&nbsp;(botforge-ext-librematch:50061)&nbsp;stands<br>
+in&nbsp;when&nbsp;the&nbsp;environment&nbsp;declares&nbsp;no&nbsp;URI:&nbsp;the&nbsp;compose&nbsp;network<br>
+always&nbsp;carries&nbsp;the&nbsp;provider,&nbsp;and&nbsp;an&nbsp;empty&nbsp;URI&nbsp;made&nbsp;the&nbsp;seam<br>
+reject&nbsp;every&nbsp;profile&nbsp;silently&nbsp;(the&nbsp;2026-10-16&nbsp;test&nbsp;findings).</span></dd></dl>
+
+<dl><dt>async <a name="Aoe2ProfileValidationSeam-search_profiles"><strong>search_profiles</strong></a>(self, alias: 'str') -&gt; 'list[dict[str, Any]]'</dt><dd><span class="code">Search&nbsp;the&nbsp;provider's&nbsp;profiles&nbsp;by&nbsp;in-game&nbsp;alias&nbsp;(#402's&nbsp;name&nbsp;path).<br>
+&nbsp;<br>
+The&nbsp;player&nbsp;types&nbsp;their&nbsp;in-game&nbsp;name&nbsp;and&nbsp;picks&nbsp;their&nbsp;account<br>
+among&nbsp;the&nbsp;homonyms&nbsp;—&nbsp;the&nbsp;candidates&nbsp;carry&nbsp;their&nbsp;last&nbsp;matches,<br>
+so&nbsp;the&nbsp;player&nbsp;recognizes&nbsp;what&nbsp;THEY&nbsp;played.&nbsp;Degrades&nbsp;to&nbsp;[].</span></dd></dl>
+
+<dl><dt>async <a name="Aoe2ProfileValidationSeam-validate_profile"><strong>validate_profile</strong></a>(self, profile_id: 'str') -&gt; 'dict[str, Any] | None'</dt><dd><span class="code">Return&nbsp;the&nbsp;profile's&nbsp;public&nbsp;data&nbsp;when&nbsp;the&nbsp;provider&nbsp;knows&nbsp;it.<br>
+&nbsp;<br>
+Two&nbsp;inputs&nbsp;identify&nbsp;a&nbsp;player&nbsp;(owner&nbsp;direction&nbsp;2026-11-20):&nbsp;a<br>
+bare&nbsp;RELIC&nbsp;ID,&nbsp;or&nbsp;a&nbsp;relic-keyed&nbsp;URL&nbsp;of&nbsp;any&nbsp;known&nbsp;site&nbsp;whose&nbsp;ids<br>
+ARE&nbsp;relic&nbsp;ids&nbsp;(aoe2.gg,&nbsp;ageofempires.com&nbsp;—&nbsp;no&nbsp;resolution<br>
+needed,&nbsp;the&nbsp;site&nbsp;path's&nbsp;id&nbsp;validates&nbsp;as-is).&nbsp;The&nbsp;in-game&nbsp;NAME<br>
+never&nbsp;reaches&nbsp;this&nbsp;seam&nbsp;(the&nbsp;alias&nbsp;search&nbsp;and&nbsp;its&nbsp;candidate<br>
+picker&nbsp;run&nbsp;before,&nbsp;in&nbsp;the&nbsp;add-account&nbsp;flow);&nbsp;an&nbsp;aoe2insights<br>
+url&nbsp;is&nbsp;refused&nbsp;with&nbsp;the&nbsp;copy-your-Relic-ID&nbsp;guidance.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DEFAULT_PROVIDER_URI</strong> = 'botforge-game-aoe2:50071'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="MongoRegistrationDatabase">class <strong>MongoRegistrationDatabase</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#MongoRegistrationDatabase">MongoRegistrationDatabase</a>(database:&nbsp;'Any')&nbsp;-&amp;gt;&nbsp;'None'<br>
+&nbsp;<br>
+Async&nbsp;MongoDB&nbsp;adapter&nbsp;for&nbsp;the&nbsp;RegistrationService&nbsp;persistence&nbsp;seam.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="MongoRegistrationDatabase-__init__"><strong>__init__</strong></a>(self, database: 'Any') -&gt; 'None'</dt><dd><span class="code">Wrap&nbsp;an&nbsp;async&nbsp;MongoDB&nbsp;database&nbsp;(``get_async_database``).</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-delete_binding"><strong>delete_binding</strong></a>(self, game_key: 'str', user_id: 'str', profile_id: 'str') -&gt; 'bool'</dt><dd><span class="code">Drop&nbsp;one&nbsp;profile&nbsp;binding;&nbsp;True&nbsp;when&nbsp;one&nbsp;existed.</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-find_binding_by_profile"><strong>find_binding_by_profile</strong></a>(self, game_key: 'str', profile_id: 'str') -&gt; 'dict[str, Any] | None'</dt><dd><span class="code">Return&nbsp;the&nbsp;binding&nbsp;owning&nbsp;a&nbsp;profile;&nbsp;None&nbsp;when&nbsp;unbound.<br>
+&nbsp;<br>
+The&nbsp;profile&nbsp;is&nbsp;addressed&nbsp;by&nbsp;its&nbsp;relic&nbsp;id&nbsp;—&nbsp;the&nbsp;canonical&nbsp;id&nbsp;the<br>
+provider&nbsp;validated&nbsp;at&nbsp;binding&nbsp;time.</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-find_bindings_by_profiles"><strong>find_bindings_by_profiles</strong></a>(self, game_key: 'str', profile_ids: 'list[str]') -&gt; 'list[dict[str, Any]]'</dt><dd><span class="code">Read&nbsp;many&nbsp;profiles'&nbsp;bindings&nbsp;in&nbsp;ONE&nbsp;batched&nbsp;find($in).</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-find_entry"><strong>find_entry</strong></a>(self, collection: 'str', entry_id: 'str') -&gt; 'dict[str, Any] | None'</dt><dd><span class="code">Return&nbsp;one&nbsp;document&nbsp;by&nbsp;``_id``;&nbsp;None&nbsp;when&nbsp;absent.</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-find_user_bindings"><strong>find_user_bindings</strong></a>(self, user_id: 'str') -&gt; 'list[dict[str, Any]]'</dt><dd><span class="code">List&nbsp;the&nbsp;game-profile&nbsp;bindings&nbsp;of&nbsp;a&nbsp;user&nbsp;(all&nbsp;games).</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-list_bindings_for_game"><strong>list_bindings_for_game</strong></a>(self, game_key: 'str') -&gt; 'list[dict[str, Any]]'</dt><dd><span class="code">List&nbsp;every&nbsp;profile&nbsp;binding&nbsp;of&nbsp;a&nbsp;game&nbsp;(live&nbsp;dashboard&nbsp;reuse,&nbsp;#147).</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-scrub_legacy_insights_ids"><strong>scrub_legacy_insights_ids</strong></a>(self) -&gt; 'int'</dt><dd><span class="code">Remove&nbsp;the&nbsp;legacy&nbsp;insights&nbsp;id&nbsp;field&nbsp;from&nbsp;every&nbsp;binding.<br>
+&nbsp;<br>
+One&nbsp;sweep&nbsp;at&nbsp;boot&nbsp;(best-effort):&nbsp;the&nbsp;#402&nbsp;resolution&nbsp;used&nbsp;to<br>
+store&nbsp;``profile.site_ids.aoe2insights``&nbsp;on&nbsp;every&nbsp;binding&nbsp;—&nbsp;the<br>
+resolution&nbsp;path&nbsp;is&nbsp;gone,&nbsp;the&nbsp;field&nbsp;must&nbsp;not&nbsp;survive&nbsp;it.&nbsp;Returns<br>
+the&nbsp;number&nbsp;of&nbsp;modified&nbsp;documents.</span></dd></dl>
+
+<dl><dt>async <a name="MongoRegistrationDatabase-upsert_entry"><strong>upsert_entry</strong></a>(self, collection: 'str', document: 'dict[str, Any]') -&gt; 'None'</dt><dd><span class="code">Insert&nbsp;or&nbsp;replace&nbsp;one&nbsp;document&nbsp;by&nbsp;``_id``.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ProviderStatsUnavailableError">class <strong>ProviderStatsUnavailableError</strong></a>(<a href="builtins.html#RuntimeError">builtins.RuntimeError</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">The&nbsp;provider&nbsp;declares&nbsp;no&nbsp;player-stats&nbsp;capability&nbsp;(configuration&nbsp;gap).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="botforge.discord.registration_platform.html#ProviderStatsUnavailableError">ProviderStatsUnavailableError</a></dd>
+<dd><a href="builtins.html#RuntimeError">builtins.RuntimeError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#RuntimeError">builtins.RuntimeError</a>:<br>
+<dl><dt><a name="ProviderStatsUnavailableError-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#RuntimeError">builtins.RuntimeError</a>:<br>
+<dl><dt><a name="ProviderStatsUnavailableError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#RuntimeError">builtins.RuntimeError</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="ProviderStatsUnavailableError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-__setstate__"><strong>__setstate__</strong></a>(...)</dt></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-add_note"><strong>add_note</strong></a>(...)</dt><dd><span class="code">Exception.<a href="#ProviderStatsUnavailableError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="ProviderStatsUnavailableError-with_traceback"><strong>with_traceback</strong></a>(...)</dt><dd><span class="code">Exception.<a href="#ProviderStatsUnavailableError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>LEGACY_INSIGHTS_FIELD</strong> = 'profile.site_ids.aoe2insights'<br>
+<strong>PROFILE_BINDINGS_COLLECTION</strong> = 'profile_bindings'</td></tr></table>
+</body></html>
