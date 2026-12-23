@@ -108,16 +108,36 @@ motif) et l'admin
 
 ## Événements hebdomadaires
 
-24. **Exploration — samedi 14h** (configurable) : vraie partie AoE2
-    **FFA** (D5), participation **optionnelle** (1 seigneur par
-    royaume max) ; une map non sortie es
-t tirée ; classement final de
-    la partie : 1er remporte la map (territoire de son royaume) + 1
-    tech ; 2e : +3 tech ; 3e : +2 tech ; autres participants : +1 tech.
-    **Limite de temps paramétrable** : à l'échéance, le plus gros
-    score gagne (D44). Égalité : **le gain est attribué aux deux
-    joueurs** (D29). Aucun participant : la map va à Gaïa ; un seul
-    participant : il obtient la map + le lot du 1er sans jouer (D30).
+24. **Expédition** (le FFA du week-end — exploration-expedition-v2,
+    Drasah 23/12) : une vraie partie AoE2 **FFA** (D5), participation
+    **optionnelle** (1 seigneur par royaume max), **7 places max et
+    une IA toujours dans la partie**. Le bot tire **au hasard un jour
+    et une heure** dans des fenêtres **secrètes** (ven. 18h-22h, sam.
+    8h-22h, dim. 8h-22h Paris — jamais révélées aux joueurs) ; une
+    carte sobre tombe en 📣-Géopolitique **30 minutes avant** ; à
+    l'heure tirée le **salon éphémère** s'ouvre — les inscriptions
+    s'y font **sur place, dans l'anonymat** (le panneau porte le
+    compte, jamais les noms). **L'hôte = le 1er déclaré** : lui seul
+    crée la partie et renseigne l'ID de lobby (après 5 minutes sans
+    ID, la saisie s'ouvre à tous). **Le résultat par confiance** : la
+    première déclaration d'un participant est la vérité et verse les
+    lots ; une déclaration **identique** la confirme ; **divergente =
+    litige** — le salon gèle et un admin tranche (⚙️ et 🪙 re-débités
+    et re-crédités au plus juste) ; sans contestation pendant
+    **15 minutes**, le salon se referme. **Limite de temps
+    paramétrable** : à l'échéance, le plus gros score gagne (D44) ;
+    égalité : **le gain est attribué aux deux joueurs** (D29).
+    **Les lots par paliers** (le nombre de joueurs décide —
+    ffa-lots-v1) : les techs au royaume, les écus à la bourse
+    personnelle du seigneur classé — 1-2 joueurs : 1er la map + 2
+    techs + 2 écus, 2e 1 tech + 2 écus ; 3-4 : 1er la map + 3 + 4
+    écus, 2e 2 + 4 écus, 3e 1 + 2 écus, autres 2 écus ; 5-7 : 1er la
+    map + 4 + 6 écus, 2e 3 + 6 écus, 3e 2 + 4 écus, autres 1 + 2
+    écus. **Aucun participant : personne ne gagne rien** ; **un
+    seul** : le lot du 1er sans jouer (D30). **No-show** : un inscrit
+    absent du classement prend **72h de verrou de combat** au
+    prochain changement de cycle. La map peut venir d'une **pile**
+    (règle 36) — tirée avant sa révélation, puis **gravée**.
 25. **Jour du Seigneur — dimanche 23h30** (configurable) :
     1) ajout de 8 maps (configurable) à Gaïa tirées parmi les non
     sorties ; 2) application du **cadastre**
@@ -191,9 +211,15 @@ dispose de **24h**
       la rencontre uniquement** (elle revient ensuite), utilisable même
       sur une civilisation mariée ; **2 max par seigneur et par
       rencontre**, compteur remis à zéro à la rencontre suivante (D12)
-    - **Explorateur** (2) : map aléatoire **non sortie** reçue
-      gratuitement et immédiatement, devient territoire du royaume ;
-      consommable (D48)
+    - **Explorateur** (2) : ouvre le **voyage d'Exploration** — le
+      salon du navire s'ouvre, un **capitaine** embarque puis son
+      équipage, le bateau lève les amarres et l'équipage ne voit
+      plus que le navire ; au retour la **map découverte** s'affiche
+      et chacun **descend à terre** ; durée par **profil en données**
+      (D48) : bêta **10 min − 50 s par matelot (plancher 5 min)**,
+      classique **48h − 4h par matelot (plancher 24h)** ; en bêta le
+      jeton n'est **pas consommé** (tests à volonté), en classique
+      il se consomme au largage
     - **Jeu d'armes** (1) : +1 niveau IA permanent jusqu'à la fin de
       saison (D18/D35)
     - **Mariage arrangé** (3) : exclusivité instantanée d'une
@@ -259,6 +285,30 @@ dispose de **24h**
       relance** possible après échec en repayant 3 techs. L'upgrade
       de paroisse est un **achat direct, toujours réussi**. Tous les
     coûts et durées sont paramétrables.
+
+## Taverne et pile de maps (taverne-boissons-v1, Drasah 23/12)
+
+35. **La Taverne et ses boissons** : chaque seigneur détient une
+    **bourse** (5 🪙 écus au départ, **+1 écu par jour réel** — la
+    dîme) et peut boire (verre/vin/alcool : 2/4/8 écus, verrou de
+    combat 1h/3h/6h, **cooldown global 24h**). Les boissons disent
+    la vérité, mais les joueurs ne le savent pas :
+    - **Le verre** (2 🪙) : la fenêtre des rumeurs — un habitué
+      souffle les **attaques programmées** contre ton royaume (qui
+      complote, quels territoires sont visés), dans une voix évasive ;
+    - **Le vin** (4 🪙) : l'ivrogne murmure le **vrai jour et la
+      vraie heure de la prochaine Expédition** — il consulte le
+      tirage ;
+    - **L'alcool** (8 🪙) : la Vision propose les **maps non
+      sorties** — la choisie **monte sur la pile** du royaume.
+
+36. **La pile de maps** (LIFO — le dessus sort en premier) : toute
+    révélation de map du royaume pioche **le dessus de la pile avant
+    tout hasard** (le retour de l'Exploration, le faucon volière) ;
+    **à son tirage, l'Expédition prend la dernière carte bue
+    globalement** — une fois la map révélée, elle est **gravée**,
+    plus rien ne la change ; une carte périmée (sortie entre-temps)
+    est écartée en silence.
 
 ## Salons Discord (architecture « salons-first » — D70)
 
