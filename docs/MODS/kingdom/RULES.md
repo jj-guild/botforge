@@ -23,6 +23,18 @@
    (territoires par royaume, alliances, technologies dépensées) — D1.
 5. La saison se termine **le lundi minuit qui suit le Jour du Seigneur du dernier cycle** (3e en Saison II — D55) ; **dernier sprint de jeu lundi 10h → minuit** (D38/D52) ; le vainqueur est désigné à ce moment.
 
+**Clôture des accès Discord (décision Drasah, 28/12/2026)** : avant
+l'effacement des données, la clôture retire les rôles de saison et
+temporaires, les immersions et les overwrites concernés, puis supprime
+les salons de combat, d'Expédition et les bateaux. Les rôles
+`enregistre` et admin, les coquilles de royaumes dormants et leurs accès
+actuels sont conservés. Les FFA et les plans sont archivés avant le wipe.
+Si un nettoyage échoue, l'effacement est interrompu pour conserver les
+références et permettre une nouvelle tentative. Le geste admin
+**Paramètres → Royaumes & joueurs → Réinitialiser un joueur** applique le
+même nettoyage à un seul membre, sans modifier aucune donnée de saison
+ni aucun royaume, avec confirmation et rapport dans `📜 logs`.
+
 ## Royaumes et inscription
 
 6. Nombre de royaumes (2 par défaut) et de seigneurs par royaume (4 par
